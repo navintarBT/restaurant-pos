@@ -815,47 +815,55 @@ const TakeOrder: React.FC = () => {
           )}
 
           {!tablesLoading && tiles.length > 0 && (
-            <div style={{ padding: "0 10px 8px", display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: 6 }}>
+            <div style={{ padding: "2px 10px 10px", display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12 }}>
               {tiles.map((tile) => {
                 const s = STATUS_LABEL[tile.status];
                 return (
                   <div key={tableDisplayLabel(tile.label, tile.zone)} style={{
-                    background: s.bg, borderRadius: 12, border: `1.5px solid ${s.color}`,
-                    boxShadow: "0 2px 6px rgba(0,0,0,0.06)", overflow: "hidden",
+                    background: "var(--app-surface)", borderRadius: 18, overflow: "hidden",
+                    border: "1px solid var(--app-border)", boxShadow: "0 3px 10px rgba(0,0,0,0.08)",
                   }}>
+                    <div style={{ height: 5, background: s.color }} />
                     <div
                       role="button"
                       onClick={() => selectTable(tableDisplayLabel(tile.label, tile.zone))}
-                      style={{ padding: "8px 4px 5px", textAlign: "center", cursor: "pointer" }}
+                      style={{ padding: "16px 8px 12px", textAlign: "center", cursor: "pointer", background: s.bg }}
                     >
-                      <div style={{ fontSize: 16, marginBottom: 2 }}>🪑</div>
-                      <p style={{ margin: 0, fontWeight: 800, fontSize: "0.68rem", color: "var(--ion-text-color)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                      <div style={{
+                        width: 42, height: 42, borderRadius: "50%", margin: "0 auto 8px",
+                        background: "var(--app-surface)", boxShadow: "0 2px 5px rgba(0,0,0,0.12)",
+                        display: "flex", alignItems: "center", justifyContent: "center", fontSize: 20,
+                      }}>
+                        🪑
+                      </div>
+                      <p style={{ margin: 0, fontWeight: 800, fontSize: "0.95rem", color: "var(--ion-text-color)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                         {tile.label}{tile.physicalTables != null && tile.physicalTables > 1 ? " 🔗" : ""}
                       </p>
-                      <p style={{
-                        margin: "3px 0 0", fontSize: "0.5rem", fontWeight: 800, color: s.color,
-                        whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+                      <span style={{
+                        display: "inline-block", marginTop: 7, padding: "2px 11px", borderRadius: 20,
+                        background: "var(--app-surface)", color: s.color, fontWeight: 800, fontSize: "0.66rem",
+                        whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%",
                       }}>
                         {s.text}
-                      </p>
+                      </span>
                       {tile.qty > 0 ? (
-                        <p style={{ margin: "2px 0 0", fontSize: "0.52rem", color: "var(--app-text-secondary)" }}>
+                        <p style={{ margin: "6px 0 0", fontSize: "0.7rem", color: "var(--app-text-secondary)" }}>
                           {tile.qty} ລາຍການ
                         </p>
                       ) : tile.seats ? (
-                        <p style={{ margin: "2px 0 0", fontSize: "0.52rem", color: "var(--app-text-secondary)" }}>
+                        <p style={{ margin: "6px 0 0", fontSize: "0.7rem", color: "var(--app-text-secondary)" }}>
                           {tile.seats} ບ່ອນນັ່ງ
                         </p>
                       ) : null}
                     </div>
-                    <div style={{ display: "flex", borderTop: `1px solid ${s.color}`, background: "var(--ion-item-background, #fff)" }}>
+                    <div style={{ display: "flex", borderTop: "1px solid var(--app-border)", background: "var(--app-surface)" }}>
                       <button
                         onClick={() => handleShowQr(tableDisplayLabel(tile.label, tile.zone))}
                         disabled={qrBusy}
                         style={{
-                          flex: 1, minHeight: 30, background: "none", border: "none", cursor: "pointer",
+                          flex: 1, minHeight: 38, background: "none", border: "none", cursor: "pointer",
                           display: "flex", alignItems: "center", justifyContent: "center", color: "var(--ion-color-primary)",
-                          fontSize: "0.72rem",
+                          fontSize: "0.95rem",
                           borderRight: tile.status === "empty" && tile.session ? "1px solid var(--app-border)" : "none",
                         }}
                       >
@@ -865,9 +873,9 @@ const TakeOrder: React.FC = () => {
                         <button
                           onClick={() => setDeleteTarget({ session: tile.session!, qty: tile.qty, status: "empty" })}
                           style={{
-                            flex: 1, minHeight: 30, background: "none", border: "none", cursor: "pointer",
+                            flex: 1, minHeight: 38, background: "none", border: "none", cursor: "pointer",
                             display: "flex", alignItems: "center", justifyContent: "center", color: "var(--app-danger)",
-                            fontSize: "0.72rem",
+                            fontSize: "0.95rem",
                           }}
                         >
                           <IonIcon icon={trashOutline} />

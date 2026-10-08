@@ -17,6 +17,7 @@ import {
   useIonViewWillEnter,
 } from "@ionic/react";
 import { chevronBackOutline, trashOutline } from "ionicons/icons";
+import { useLocation } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { getOpenOrders, getSalesByDateRange, cancelSale } from "../data/saleRepository";
 import type { Sale } from "../data/types";
@@ -35,7 +36,12 @@ const STATUS_TEXT: Record<Sale["status"], string> = {
 // "ປະຫວັດການຍົກເລີກບິນ".
 const CancelBill: React.FC = () => {
   const { shopId, user, displayName } = useAuth();
-  const [tab, setTab] = useState<"unpaid" | "paid">("unpaid");
+  const location = useLocation();
+  // Sell.tsx's post-checkout success alert links here with ?tab=paid so a
+  // cashier lands directly on the tab their just-sold bill actually shows up
+  // in, instead of the default "unpaid" tab (which never shows paid sales).
+  const initialTab = new URLSearchParams(location.search).get("tab") === "paid" ? "paid" : "unpaid";
+  const [tab, setTab] = useState<"unpaid" | "paid">(initialTab);
 
   const [unpaid, setUnpaid] = useState<Sale[]>([]);
   const [fromDate, setFromDate] = useState(monthStartStr());

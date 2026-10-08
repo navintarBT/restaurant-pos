@@ -11,6 +11,7 @@ import {
   IonSpinner,
   IonAlert,
 } from "@ionic/react";
+import { useHistory } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
 import { recordSale } from "../data/saleRepository";
@@ -24,6 +25,7 @@ interface Props {
 }
 
 const CheckoutModal: React.FC<Props> = ({ isOpen, onDismiss, onSuccess }) => {
+  const history = useHistory();
   const { shopId, user, displayName } = useAuth();
   const { items, total, clear } = useCart();
   const [busy, setBusy] = useState(false);
@@ -50,6 +52,11 @@ const CheckoutModal: React.FC<Props> = ({ isOpen, onDismiss, onSuccess }) => {
     clear();
     setSuccessMsg(null);
     onSuccess(soldItems);
+  }
+
+  function handleGoToCancel() {
+    handleSuccessDismiss();
+    history.push("/tabs/cancel-bill?tab=paid");
   }
 
   return (
@@ -105,7 +112,10 @@ const CheckoutModal: React.FC<Props> = ({ isOpen, onDismiss, onSuccess }) => {
         isOpen={!!successMsg}
         header="✅ ຂາຍສຳເລັດ"
         message={successMsg ?? ""}
-        buttons={[{ text: "ຕົກລົງ", handler: handleSuccessDismiss }]}
+        buttons={[
+          { text: "ໄປໜ້າຍົກເລີກ", handler: handleGoToCancel },
+          { text: "ຕົກລົງ", handler: handleSuccessDismiss },
+        ]}
       />
     </>
   );

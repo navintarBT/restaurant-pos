@@ -35,7 +35,6 @@ import {
   swapHorizontalOutline,
   receiptOutline,
   flameOutline,
-  checkmarkDoneOutline,
   gridOutline,
   mapOutline,
   addCircleOutline,
@@ -73,8 +72,7 @@ const ShopProfileSettings = lazy(() => import("./ShopProfileSettings"));
 const StaffSettings = lazy(() => import("./StaffSettings"));
 const StaffForm = lazy(() => import("./StaffForm"));
 const TakeOrder = lazy(() => import("./TakeOrder"));
-const Kitchen = lazy(() => import("./Kitchen"));
-const Expedite = lazy(() => import("./Expedite"));
+const OrderManagement = lazy(() => import("./OrderManagement"));
 const CheckBill = lazy(() => import("./CheckBill"));
 const ManageTables = lazy(() => import("./ManageTables"));
 const ManageZones = lazy(() => import("./ManageZones"));
@@ -165,8 +163,7 @@ const MainTabs: React.FC = () => {
     import("./ShopProfileSettings");
     import("./StaffSettings");
     import("./TakeOrder");
-    import("./Kitchen");
-    import("./Expedite");
+    import("./OrderManagement");
     import("./CheckBill");
     import("./ManageTables");
     import("./ManageZones");
@@ -288,7 +285,7 @@ const MainTabs: React.FC = () => {
                       width: "100%", padding: "12px 18px 6px", background: "none", border: "none", cursor: "pointer",
                     }}
                   >
-                    <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--app-text-muted)" }}>ຈັດການອໍເດີ້</span>
+                    <span style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--app-text-muted)" }}>ຍົກເລີກການຂາຍ</span>
                     <IonIcon
                       icon={chevronDownOutline}
                       style={{
@@ -322,22 +319,12 @@ const MainTabs: React.FC = () => {
                     ລະບົບສັ່ງອາຫານ
                   </div>
                   <IonList lines="none">
-                    {permissions.canCook && (
-                      <IonMenuToggle autoHide={false}>
-                        <IonItem button detail={false} routerLink="/tabs/kitchen" style={{ "--background-hover": "var(--app-accent-surface)" }}>
-                          <IonIcon slot="start" icon={flameOutline} color="primary" />
-                          <IonLabel style={{ fontWeight: 600 }}>ຫ້ອງຄົວ</IonLabel>
-                        </IonItem>
-                      </IonMenuToggle>
-                    )}
-                    {permissions.canExpedite && (
-                      <IonMenuToggle autoHide={false}>
-                        <IonItem button detail={false} routerLink="/tabs/expedite" style={{ "--background-hover": "var(--app-accent-surface)" }}>
-                          <IonIcon slot="start" icon={checkmarkDoneOutline} color="primary" />
-                          <IonLabel style={{ fontWeight: 600 }}>ຈັດເສີບ</IonLabel>
-                        </IonItem>
-                      </IonMenuToggle>
-                    )}
+                    <IonMenuToggle autoHide={false}>
+                      <IonItem button detail={false} routerLink="/tabs/order-management" style={{ "--background-hover": "var(--app-accent-surface)" }}>
+                        <IonIcon slot="start" icon={flameOutline} color="primary" />
+                        <IonLabel style={{ fontWeight: 600 }}>ຈັດການອໍເດີ້</IonLabel>
+                      </IonItem>
+                    </IonMenuToggle>
                   </IonList>
                 </>
               )}
@@ -629,14 +616,9 @@ const MainTabs: React.FC = () => {
               <Suspense fallback={<RouteFallback />}><TakeOrder /></Suspense>
             </Route>
           )}
-          {permissions.canCook && (
-            <Route exact path="/tabs/kitchen">
-              <Suspense fallback={<RouteFallback />}><Kitchen /></Suspense>
-            </Route>
-          )}
-          {permissions.canExpedite && (
-            <Route exact path="/tabs/expedite">
-              <Suspense fallback={<RouteFallback />}><Expedite /></Suspense>
+          {(permissions.canCook || permissions.canExpedite) && (
+            <Route exact path="/tabs/order-management">
+              <Suspense fallback={<RouteFallback />}><OrderManagement /></Suspense>
             </Route>
           )}
           {permissions.canTakeOrders && (
@@ -765,10 +747,10 @@ const MainTabs: React.FC = () => {
               <IonLabel>ອໍເດີ້</IonLabel>
             </IonTabButton>
           )}
-          {permissions.canCook && (
-            <IonTabButton tab="kitchen" href="/tabs/kitchen">
+          {(permissions.canCook || permissions.canExpedite) && (
+            <IonTabButton tab="order-management" href="/tabs/order-management">
               <IonIcon icon={flameOutline} />
-              <IonLabel>ຫ້ອງຄົວ</IonLabel>
+              <IonLabel>ອໍເດີ້ຄົວ</IonLabel>
             </IonTabButton>
           )}
           <IonTabButton tab="products" href="/tabs/products">
