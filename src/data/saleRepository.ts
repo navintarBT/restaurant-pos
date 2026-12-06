@@ -14,9 +14,10 @@ import {
   onSnapshot,
   serverTimestamp,
   type DocumentReference,
+  type QueryDocumentSnapshot,
 } from "firebase/firestore";
 import { db } from "../firebase";
-import type { Sale, SaleItem, OrderStatus, PaymentType, BillTarget } from "./types";
+import type { Sale, SaleItem, OrderStatus, PaymentType, BillTarget, ProductVariant } from "./types";
 
 interface StockChange {
   productId: string;
@@ -64,7 +65,7 @@ async function applyStockChangesInTransaction(
   }
 
   // Phase 1: all reads
-  const snaps = new Map<string, any>();
+  const snaps = new Map<string, QueryDocumentSnapshot>();
   for (const productId of byProduct.keys()) {
     const ref = doc(productsCol(shopId), productId);
     const snap = await tx.get(ref);
@@ -77,7 +78,7 @@ async function applyStockChangesInTransaction(
     const snap = snaps.get(productId)!;
     if (snap.data().trackStock === false) continue; // untracked: skip validation + write entirely
     const ref = doc(productsCol(shopId), productId);
-    const variants: any[] = [...(snap.data().variants ?? [])];
+    const variants: ProductVariant[] = [...(snap.data().variants ?? [])];
     for (const ch of productChanges) {
       const idx = variants.findIndex(
         (v) => v.size === ch.size && v.color === ch.color
@@ -161,7 +162,7 @@ async function recordSaleProvisional(
       continue; // never cached locally — can't adjust its stock offline
     }
     if (snap.exists() && snap.data().trackStock !== false) {
-      const variants: any[] = [...(snap.data().variants ?? [])];
+      const variants: ProductVariant[] = [...(snap.data().variants ?? [])];
       for (const ch of productChanges) {
         const idx = variants.findIndex((v) => v.size === ch.size && v.color === ch.color);
         if (idx !== -1) {
@@ -636,7 +637,7 @@ export async function cancelSale(
         byProduct.set(ch.productId, arr);
       }
 
-      const snaps = new Map<string, any>();
+      const snaps = new Map<string, QueryDocumentSnapshot>();
       for (const productId of byProduct.keys()) {
         const ref = doc(productsCol(shopId), productId);
         const snap = await tx.get(ref);
@@ -648,7 +649,7 @@ export async function cancelSale(
         if (!snap) continue;
         if (snap.data().trackStock === false) continue; // deduction never happened; don't restore either
         const ref = doc(productsCol(shopId), productId);
-        const variants: any[] = [...(snap.data().variants ?? [])];
+        const variants: ProductVariant[] = [...(snap.data().variants ?? [])];
         for (const ch of productChanges) {
           const idx = variants.findIndex((v) => v.size === ch.size && v.color === ch.color);
           if (idx !== -1) variants[idx] = { ...variants[idx], stock: variants[idx].stock + ch.qty };
@@ -701,7 +702,7 @@ export async function removeItemFromSale(
         byProduct.set(ch.productId, arr);
       }
 
-      const snaps = new Map<string, any>();
+      const snaps = new Map<string, QueryDocumentSnapshot>();
       for (const productId of byProduct.keys()) {
         const ref = doc(productsCol(shopId), productId);
         const snap = await tx.get(ref);
@@ -713,7 +714,7 @@ export async function removeItemFromSale(
         if (!snap) continue;
         if (snap.data().trackStock === false) continue; // deduction never happened; don't restore either
         const ref = doc(productsCol(shopId), productId);
-        const variants: any[] = [...(snap.data().variants ?? [])];
+        const variants: ProductVariant[] = [...(snap.data().variants ?? [])];
         for (const ch of productChanges) {
           const idx = variants.findIndex((v) => v.size === ch.size && v.color === ch.color);
           if (idx !== -1) variants[idx] = { ...variants[idx], stock: variants[idx].stock + ch.qty };

@@ -10,7 +10,7 @@ import {
   runTransaction,
 } from "firebase/firestore";
 import { db } from "../firebase";
-import type { Product } from "./types";
+import type { Product, ProductVariant } from "./types";
 
 function productsCol(shopId: string) {
   return collection(db, "shops", shopId, "products");
@@ -40,13 +40,13 @@ export async function restockProduct(
   shopId: string,
   productId: string,
   adds: { size: string; color: string; qty: number }[]
-): Promise<import("./types").ProductVariant[]> {
+): Promise<ProductVariant[]> {
   const ref = doc(productsCol(shopId), productId);
-  let updatedVariants: any[] = [];
+  let updatedVariants: ProductVariant[] = [];
   await runTransaction(db, async (tx) => {
     const snap = await tx.get(ref);
     if (!snap.exists()) throw new Error("Product not found");
-    const variants: any[] = [...(snap.data().variants ?? [])];
+    const variants: ProductVariant[] = [...(snap.data().variants ?? [])];
     for (const add of adds) {
       const idx = variants.findIndex((v) => v.size === add.size && v.color === add.color);
       if (idx !== -1 && add.qty !== 0) {

@@ -418,7 +418,7 @@ const ProductForm: React.FC<Props> = ({
     }
   }
 
-  const sectionHeader = (label: string): React.CSSProperties => ({
+  const sectionHeader = (): React.CSSProperties => ({
     margin: "20px 0 8px", fontSize: "0.8rem", fontWeight: 800, color: "var(--ion-color-primary)",
     textTransform: "uppercase", letterSpacing: "0.02em",
   });
@@ -486,7 +486,7 @@ const ProductForm: React.FC<Props> = ({
       <IonContent className="ion-padding" ref={contentRef}>
 
         {/* ── Section 1: ກຳນົດຮູບສິນຄ້າ ── */}
-        <p style={{ ...sectionHeader(""), marginTop: 0 }}>ກຳນົດຮູບສິນຄ້າ</p>
+        <p style={{ ...sectionHeader(), marginTop: 0 }}>ກຳນົດຮູບສິນຄ້າ</p>
         <IonSegment value={imageMode} onIonChange={(e) => setImageMode(e.detail.value as "photo" | "color")} style={{ marginBottom: 12 }}>
           <IonSegmentButton value="photo"><IonLabel style={{ fontSize: "0.82rem" }}>ຮູບພາບ</IonLabel></IonSegmentButton>
           <IonSegmentButton value="color"><IonLabel style={{ fontSize: "0.82rem" }}>ສີ</IonLabel></IonSegmentButton>
@@ -519,7 +519,7 @@ const ProductForm: React.FC<Props> = ({
         )}
 
         {/* ── Section 2: ກຳນົດຮູບແບບການຂາຍ ── */}
-        <p style={sectionHeader("")}>ກຳນົດຮູບແບບການຂາຍ</p>
+        <p style={sectionHeader()}>ກຳນົດຮູບແບບການຂາຍ</p>
         <IonSegment
           value={productType}
           onIonChange={(e) => setProductType(e.detail.value as "regular" | "bundle" | "promotion")}
@@ -574,7 +574,7 @@ const ProductForm: React.FC<Props> = ({
         {toggleCard(needsKitchen, "👨‍🍳 ຕ້ອງຜ່ານຄົວ", "ຖ້າປິດ ອໍເດີ້ຈະຂ້າມຫ້ອງຄົວ ໄປພ້ອມເສີບທັນທີ (ເຊັ່ນ: ເຄື່ອງດື່ມ)", () => setNeedsKitchen((v) => !v))}
 
         {/* ── Section 3: ລົດຊາດ ── */}
-        <p style={sectionHeader("")}>ລົດຊາດ</p>
+        <p style={sectionHeader()}>ລົດຊາດ</p>
         {toggleCard(hasFlavors, "ມີລົດຊາດໃຫ້ເລືອກ", "ເຊັ່ນ: ເຜັດ/ບໍ່ເຜັດ, ຫວານ/ບໍ່ຫວານ — ລູກຄ້າເລືອກຕອນສັ່ງ, ລາຄາ/ສະຕັອກໃຊ້ຮ່ວມກັນ ບໍ່ແຍກຕາມລົດຊາດ", () => setHasFlavors((v) => !v))}
         {hasFlavors && (
           <div style={{ marginTop: 8 }}>
@@ -628,11 +628,11 @@ const ProductForm: React.FC<Props> = ({
         )}
 
         {/* ── Section 5: ກຳນົດການຕັດສະຕັອກ ── */}
-        <p style={sectionHeader("")}>ກຳນົດການຕັດສະຕັອກ</p>
+        <p style={sectionHeader()}>ກຳນົດການຕັດສະຕັອກ</p>
         {toggleCard(trackStock, "📦 ຈັດການສະຕັອກ", trackStock ? "ຂາຍແລ້ວຈະຕັດສະຕັອກອັດຕະໂນມັດ" : "ຂາຍໄດ້ບໍ່ຈຳກັດ, ບໍ່ຕັດສະຕັອກ ບໍ່ວ່າຈະໃສ່ຈຳນວນເທົ່າໃດ", () => setTrackStock((v) => !v))}
 
         {/* ── Section 6: ທັອບປິ້ງ ── */}
-        <p style={sectionHeader("")}>ທັອບປິ້ງ</p>
+        <p style={sectionHeader()}>ທັອບປິ້ງ</p>
         {toggleCard(hasToppings, "ມີທັອບປິ້ງ", "ລູກຄ້າ/ພະນັກງານຈະເລືອກທັອບປິ້ງໄດ້ເມື່ອສັ່ງເມນູນີ້", () => setHasToppings((v) => !v))}
         {hasToppings && (
           <div style={{ marginTop: 8 }}>

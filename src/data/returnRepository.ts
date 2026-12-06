@@ -1,5 +1,6 @@
 import {
   collection, getDocs, query, where, orderBy, Timestamp, runTransaction, doc,
+  type DocumentReference, type DocumentData,
 } from "firebase/firestore";
 import { db } from "../firebase";
 import type { ReturnRecord, Product, ProductVariant } from "./types";
@@ -63,9 +64,9 @@ export async function processAtomicReturn(
   await runTransaction(db, async (tx) => {
     const snap = await tx.get(productRef);
     if (!snap.exists()) throw new Error("Product not found");
-    const variants: any[] = [...(snap.data().variants ?? [])];
+    const variants: ProductVariant[] = [...(snap.data().variants ?? [])];
 
-    const logsToWrite: { ref: any; data: any }[] = [];
+    const logsToWrite: { ref: DocumentReference; data: DocumentData }[] = [];
 
     for (const { size, color, qty, costPrice, sellingPrice } of variantQtys) {
       if (qty <= 0) continue;

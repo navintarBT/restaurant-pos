@@ -1,5 +1,6 @@
 import {
   collection, getDocs, orderBy, query, Timestamp, where, runTransaction, doc,
+  type DocumentReference, type DocumentData,
 } from "firebase/firestore";
 import { db } from "../firebase";
 import type { Product, ProductVariant } from "./types";
@@ -69,9 +70,9 @@ export async function processAtomicTransfer(
   await runTransaction(db, async (tx) => {
     const snap = await tx.get(productRef);
     if (!snap.exists()) throw new Error("Product not found");
-    const variants: any[] = [...(snap.data().variants ?? [])];
+    const variants: ProductVariant[] = [...(snap.data().variants ?? [])];
 
-    const logsToWrite: { ref: any; data: any }[] = [];
+    const logsToWrite: { ref: DocumentReference; data: DocumentData }[] = [];
 
     for (const { size, color, qty, costPrice } of variantQtys) {
       if (qty <= 0) continue;

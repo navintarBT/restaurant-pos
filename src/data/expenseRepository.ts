@@ -9,6 +9,7 @@ import {
   orderBy,
   where,
   Timestamp,
+  type QueryDocumentSnapshot,
 } from "firebase/firestore";
 import { db } from "../firebase";
 import type { Expense, ExpenseCategory } from "./types";
@@ -17,7 +18,7 @@ function expensesCol(shopId: string) {
   return collection(db, "shops", shopId, "expenses");
 }
 
-function mapExpense(d: any): Expense {
+function mapExpense(d: QueryDocumentSnapshot): Expense {
   const data = d.data();
   return {
     id: d.id,

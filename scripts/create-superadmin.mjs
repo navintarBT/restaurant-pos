@@ -13,7 +13,11 @@ const auth = getAuth();
 const db = getFirestore();
 
 const EMAIL    = "marketposshop@gmail.com";
-const PASSWORD = "12345678";
+// Never commit the password — pass it in when running the script:
+//   PowerShell: $env:SUPERADMIN_PASSWORD="..."; node scripts/create-superadmin.mjs
+//   Bash:       SUPERADMIN_PASSWORD="..." node scripts/create-superadmin.mjs
+// Only needed when the account doesn't exist yet.
+const PASSWORD = process.env.SUPERADMIN_PASSWORD;
 
 async function run() {
   console.log("Creating superadmin...\n");
@@ -23,6 +27,10 @@ async function run() {
     user = await auth.getUserByEmail(EMAIL);
     console.log(`  ✓ User already exists: ${EMAIL}`);
   } catch {
+    if (!PASSWORD || PASSWORD.length < 8) {
+      console.error("  ✗ Set SUPERADMIN_PASSWORD (at least 8 characters) to create the account.");
+      process.exit(1);
+    }
     user = await auth.createUser({ email: EMAIL, password: PASSWORD });
     console.log(`  ✓ Created user: ${EMAIL}`);
   }
@@ -33,10 +41,8 @@ async function run() {
 
   console.log(`
   ✅ Done!
-  Login credentials for Control Panel (http://localhost:5175):
-  Email:    ${EMAIL}
-  Password: ${PASSWORD}
-⚠️  เปลี่ยน password หลัง login ครั้งแรกด้วยนะครับ
+  Log in to the Control Panel (control.minnyone.com) with:
+  Email: ${EMAIL}
 `);
 }
 

@@ -5,7 +5,7 @@ import {
 } from "@ionic/react";
 import { closeOutline, backspaceOutline, printOutline, cardOutline } from "ionicons/icons";
 import { closeBill } from "../data/saleRepository";
-import { getExchangeRates, getVatPercent, CURRENCY_LABELS, CURRENCY_FLAGS, ALL_CURRENCIES, type CurrencyCode, type ExchangeRate } from "../data/shopRepository";
+import { getExchangeRates, getVatPercent, CURRENCY_LABELS, CURRENCY_FLAGS, type CurrencyCode, type ExchangeRate } from "../data/shopRepository";
 import { peekNextBillNumber } from "../data/saleRepository";
 import { fmtK } from "../utils/format";
 import CustomerPicker from "./CustomerPicker";

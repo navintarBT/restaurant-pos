@@ -2,7 +2,7 @@ import { useState, useCallback, useEffect } from "react";
 import {
   IonModal, IonHeader, IonToolbar, IonTitle, IonContent, IonFooter,
   IonButtons, IonButton, IonIcon, IonSpinner, IonAlert, IonInput, IonLabel,
-  IonText, IonFab, IonFabButton,
+  IonFab, IonFabButton,
 } from "@ionic/react";
 import {
   addOutline, trashOutline, createOutline,
