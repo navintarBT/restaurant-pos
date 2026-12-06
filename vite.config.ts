@@ -38,11 +38,16 @@ export default defineConfig({
         // code. Vendor code barely ever changes between deploys, so once a
         // returning visitor has it cached, an app update only re-downloads
         // the (much smaller) app chunk instead of re-fetching everything.
+        //
+        // React must stay in the same chunk as the libraries built on it
+        // (react-easy-crop, react-colorful, prop-types, scheduler, ...). A
+        // separate "vendor-react" chunk made vendor <-> vendor-react import
+        // each other in a cycle, so react-easy-crop's `extends React.Component`
+        // ran before React existed and the whole app crashed on load.
         manualChunks(id) {
           if (!id.includes("node_modules")) return undefined;
           if (id.includes("firebase")) return "vendor-firebase";
           if (id.includes("@ionic") || id.includes("ionicons")) return "vendor-ionic";
-          if (id.includes("react-dom") || id.includes("/react/") || id.includes("react-router")) return "vendor-react";
           return "vendor";
         },
       },
